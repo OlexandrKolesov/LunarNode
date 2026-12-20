@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Montserrat', "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+    --font-brand: 'Montserrat', "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --color-dsn-bg: #05070a;
+    --color-dsn-panel: #0b0d12;
+    --color-dsn-line: #1e2633;
+    --color-dsn-text: #d7dee8;
+    --color-dsn-muted: #8b95a7;
+    --color-dsn-accent: #3ddc97;
+    --color-dsn-warn: #c9a227;
+    --color-info-ink: #1a1d23;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-[var(--color-dsn-bg)] text-[var(--color-dsn-text)] antialiased;
+        font-family: var(--font-sans);
+    }
+
+    .font-mono,
+    .telemetry,
+    .status-badge {
+        font-family: var(--font-mono);
+    }
+}
+
+@layer components {
+    .brand-wordmark {
+        font-family: var(--font-brand);
+        @apply font-bold tracking-tight text-white uppercase antialiased;
+        font-feature-settings: "kern" 1;
+    }
+
+    .partner-logo-badge {
+        @apply inline-flex shrink-0 items-center justify-center rounded-full bg-white/95 p-1 shadow-sm ring-1 ring-white/25 transition duration-200 group-hover:scale-105 group-hover:bg-white;
+    }
+
+    .partner-logo {
+        @apply h-9 w-9 shrink-0 rounded-full object-contain;
+    }
+
+    .led {
+        @apply inline-block h-2 w-2 rounded-full;
+    }
+
+    .led-ok {
+        background: #3ddc97;
+        box-shadow: 0 0 8px rgba(61, 220, 151, 0.55);
+    }
+
+    .led-off {
+        background: #c9a227;
+        box-shadow: 0 0 6px rgba(201, 162, 39, 0.35);
+    }
+
+    .led-danger {
+        background: #ef4444;
+        box-shadow: 0 0 8px rgba(239, 68, 68, 0.55);
+    }
+
+    .status-badge {
+        @apply inline-flex items-center gap-2 text-[11px] tracking-[0.14em] uppercase;
+    }
+
+    .nav-tab {
+        @apply px-3 py-2 text-xs tracking-[0.16em] uppercase text-[var(--color-dsn-muted)] transition;
+    }
+
+    .nav-tab:hover,
+    .nav-tab-active {
+        @apply text-white;
+    }
+
+    .nav-tab-active {
+        box-shadow: inset 0 -2px 0 #3ddc97;
+    }
+
+    .panel {
+        @apply border border-[var(--color-dsn-line)] bg-[var(--color-dsn-panel)];
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center border border-[var(--color-dsn-accent)] bg-[var(--color-dsn-accent)] px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase text-black transition hover:brightness-110;
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center border border-[var(--color-dsn-line)] px-4 py-2 text-xs tracking-[0.14em] uppercase text-[var(--color-dsn-text)] transition hover:border-white/40;
+    }
+
+    .input-dark {
+        @apply w-full border border-[var(--color-dsn-line)] bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-[var(--color-dsn-accent)];
+    }
+
+    .info-shell {
+        @apply bg-white text-[var(--color-info-ink)];
+    }
+}
+
+@keyframes pulse-wave {
+    0% { opacity: 0.15; transform: scale(0.85); }
+    50% { opacity: 0.7; transform: scale(1); }
+    100% { opacity: 0.15; transform: scale(1.15); }
+}
+
+.wave-ring {
+    animation: pulse-wave 2.4s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+    animation: fade-up 0.7s ease-out both;
+}
+
+[data-scene-viewport]:fullscreen,
+[data-scene-viewport]:-webkit-full-screen {
+    width: 100vw;
+    height: 100vh;
+    background: #02040a;
+}
+
+[data-scene-viewport]:fullscreen [data-sky-canvas],
+[data-scene-viewport]:-webkit-full-screen [data-sky-canvas] {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+}
